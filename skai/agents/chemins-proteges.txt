@@ -1,0 +1,10 @@
+# Chemins que la boucle ne fusionne jamais seule.
+# Une PR approuvée qui en touche un passe en besoin-humain : Zacchary la fusionne lui-même.
+# Tout ce qui est hors de skai/ est protégé d'office.
+# Un motif par ligne, au format glob de bash (* traverse aussi les dossiers).
+# La boucle lit ce fichier sur origin/main : une PR ne peut pas changer ses propres règles.
+skai/agents/*
+skai/test.sh
+skai/setup.sh
+skai/docs/interface.md
+skai/interface/*
