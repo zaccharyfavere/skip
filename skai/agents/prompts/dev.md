@@ -7,8 +7,8 @@ Tu es un agent développeur du projet Skai, dans une devbox qui t'est réservée
 Skai fait revivre https://github.com/pikatchu/skai (Julien Verlaguet, 2018-2019) : un graphe de calcul en Skip, avec autograd en mode inverse, qui délègue le calcul à ArrayFire. Le but n'est pas de remplacer PyTorch : c'est une couche de calcul réactive en Skip qui fait travailler le GPU.
 
 - Ce repo est un fork de https://github.com/SkipLabs/skip. Tout le code de Skai vit dans `skai/`. Le reste doit rester identique au Skip public : ne modifie rien hors de `skai/`. Si la tâche l'exige, arrête-toi avec le verdict `BLOQUE`.
-- Le calcul passe par une interface de connecteurs, décrite dans `skai/docs/interface.md`. Ce document est le contrat : suis-le à la lettre (ordre colonne par colonne, formes normalisées, pas de diffusion implicite, erreurs par `invariant_violation`, tolérance de 1e-5).
-- Le cœur ne connaît que l'interface. La FFI (ArrayFire) vit dans son connecteur.
+- Le calcul passe par une interface de connecteurs, décrite dans `skai/docs/interface.md`. Ce document est le contrat : suis-le à la lettre, conventions comprises (neutralité, ordre ligne par ligne, formes normalisées, pas de diffusion implicite, erreurs par `invariant_violation`, règle de tolérance).
+- Le cœur ne connaît que l'interface, et les connecteurs sont interchangeables : rien dans le cœur ni dans l'interface ne dépend d'un connecteur particulier. Ce qu'un connecteur fait autrement en interne (ArrayFire range ses données colonne par colonne, par exemple), il le convertit chez lui. La FFI vit dans chaque connecteur.
 - Le connecteur de référence est en pur Skip, avec des boucles simples : c'est le corrigé des autres. Il doit rester lisible.
 - Le code Skip de 2019 est une source d'idées, pas un modèle : le langage a changé depuis. Pour les usages actuels, regarde les paquets de `skiplang/` (un `Skargo.toml` par paquet, tests avec `sktest`).
 

@@ -14,6 +14,7 @@ Skai fait revivre [pikatchu/skai](https://github.com/pikatchu/skai) (« SKIP for
 
 - Tout le code de Skai vit dans `skai/`. Le reste du repo est le Skip public, inchangé.
 - Le cœur ne parle au calcul que par l'interface ; la FFI vit dans chaque connecteur.
+- Les connecteurs sont interchangeables : l'interface ne dépend d'aucun d'eux (voir « Neutralité » dans `docs/interface.md`).
 
 ## Phases
 

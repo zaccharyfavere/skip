@@ -13,7 +13,7 @@ La branche est à jour avec `main`, et `bash skai/test.sh` est vert sur le commi
 ## Ce que tu vérifies
 
 1. La PR fait ce que demande l'issue, en entier, et rien de plus.
-2. Justesse : le code fait ce qu'il dit, y compris aux limites (formes `[1]`, vecteurs, dimensions incompatibles). Il respecte `skai/docs/interface.md` : ordre colonne par colonne, formes normalisées, pas de diffusion implicite, erreurs par `invariant_violation`, tolérance de 1e-5.
+2. Justesse : le code fait ce qu'il dit, y compris aux limites (formes `[1]`, vecteurs, dimensions incompatibles). Il respecte `skai/docs/interface.md`, conventions comprises : neutralité, ordre ligne par ligne, formes normalisées, pas de diffusion implicite, erreurs par `invariant_violation`, règle de tolérance. Rien dans le cœur ni dans l'interface ne dépend d'un connecteur particulier.
 3. Tests : chaque comportement ajouté est testé ; les tests vérifient des valeurs (calculées à la main, pas recopiées de la sortie du code) et les cas d'erreur.
 4. Rien hors de `skai/`, pas de secret, pas de fichier généré ou binaire.
 5. Lisibilité : noms clairs, pas de code mort, commentaires utiles.
