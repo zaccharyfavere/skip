@@ -1,0 +1,10 @@
+module alias T = SKTest;
+
+module SkaiInterfaceTests;
+
+@test
+fun interfaceVersion(): void {
+  T.expectEq(SkaiInterface.kVersion, 1)
+}
+
+module end;
