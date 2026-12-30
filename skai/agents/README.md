@@ -61,6 +61,7 @@ Prérequis, sur chaque devbox :
 
 - le clone (`/work/skip`), avec `origin` sur `zaccharyfavere/skip` ;
 - `gh` connecté (`gh auth status`) ; sur la devbox dev, c'est l'identité avec laquelle la boucle pousse et ouvre les PR ;
+- sur les deux devbox : l'accès en lecture au repo privé `mistralai/skiplang-bootstrap` (le sous-module `skiplang/compiler/bootstrap`, sans lequel on ne compile pas Skip), avec git configuré pour s'authentifier par `gh` : `gh auth setup-git`, avec un compte qui a accès. Vérification, sans invite de mot de passe : `GIT_TERMINAL_PROMPT=0 git ls-remote https://github.com/mistralai/skiplang-bootstrap.git`. `skai/setup.sh` (lancé par `skai/test.sh`) fait cette vérification en premier et s'arrête si l'accès manque. Il installe ensuite la chaîne Skip ; la première fois, compter un quart d'heure (voir `skai/docs/notes-skip/installation.md`) ;
 - sur la devbox dev : `git config --global user.name` et `user.email` ;
 - sur la devbox reviewer : le token du compte bot dans `~/.skai-bot-token` (`chmod 600`), avec accès en écriture au repo ;
 - `vibe` installé et connecté (`vibe --version`), assez récent pour connaître `--time-limit` (la boucle vérifie au démarrage).
