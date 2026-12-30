@@ -1,0 +1,9 @@
+[package]
+name = "skai-interface"
+version = "0.1.0"
+
+[dependencies]
+std = { path = "../../skiplang/prelude" }
+
+[dev-dependencies]
+sktest = { path = "../../skiplang/sktest" }

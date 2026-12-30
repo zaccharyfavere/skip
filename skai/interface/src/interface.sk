@@ -1,0 +1,8 @@
+// The contract between the Skai core and its compute connectors.
+// Specification: skai/docs/interface.md. The operations come with the next issue.
+module SkaiInterface;
+
+// Version of skai/docs/interface.md implemented by this package.
+const kVersion: Int = 1;
+
+module end;
